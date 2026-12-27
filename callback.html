@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connecting - E-Invoice Connector</title>
+<style>body{font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2933}h1{font-size:28px;line-height:1.25}a{color:#0b5c43}</style>
+</head>
+<body>
+<h1>Connecting</h1>
+<p id="message">Returning to E-Invoice Connector on this computer.</p>
+<p id="next" hidden><a id="link" href="#">Continue</a></p>
+<script>
+(function () {
+    // Fixed address: the application runs only on the operator's own computer.
+    var app = 'http://localhost:44510/OAuth/Callback';
+    var query = new URLSearchParams(location.search);
+    if (!query.has('state') || !(query.has('code') || query.has('error'))) {
+        document.getElementById('message').textContent = 'This page is used only while connecting QuickBooks Online. Start from the application\'s home page.';
+        return;
+    }
+    var target = app + location.search;
+    document.getElementById('link').href = target;
+    document.getElementById('next').hidden = false;
+    location.replace(target);
+})();
+</script>
+</body>
+</html>
